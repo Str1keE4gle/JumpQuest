@@ -44,15 +44,15 @@ BONUS_META = 500
 
 # --- latający wróg ---
 PREDKOSC_LATAJACEGO = 2
-DYSTANS_LATAJACEGO = 80     # ile pikseli lata w lewo i w prawo
-CO_ILE_STRZAL = 110         # co ile klatek strzela
+DYSTANS_LATAJACEGO = 80     
+CO_ILE_STRZAL = 110         
 PREDKOSC_POCISKU = 5
 POCISK_W, POCISK_H = 12, 18
 
 # --- znikające bloki (czasy w klatkach, 60 klatek = 1 sekunda) ---
-ZNIKAJACY_WIDOCZNY = 180        # tyle blok jest widoczny
-ZNIKAJACY_OSTRZEZENIE = 50      # w ostatnich klatkach widoczności blok migocze
-ZNIKAJACY_ZNIKNIETY = 90        # tyle czasu go nie ma
+ZNIKAJACY_WIDOCZNY = 180       
+ZNIKAJACY_OSTRZEZENIE = 50      
+ZNIKAJACY_ZNIKNIETY = 90    
 
 ekran = pygame.display.set_mode((SZEROKOSC, WYSOKOSC))
 pygame.display.set_caption("JumpQuest")
@@ -152,21 +152,18 @@ def zloz_poziom(rzedy, odcinki):
     return plansza
 
 
-# Poziom 3: więcej dziur, drewniane platformy z monetami
 POZIOM_3 = zloz_poziom({
     9:  "C@20-22 C@32-34",
     10: "C@12-14 $@20-22 C@25-27 $@32-34 C@36-38",
     12: "P@1 E@6 E@19 E@31 ^@41 C@42 C@44 F@48",
 }, (12, 3, 10, 3, 8, 3, 11))
 
-# Poziom 4: kolce i kamienie w szerokich dziurach
 POZIOM_4 = zloz_poziom({
     9:  "C@24-26",
     10: "C@8-10 C@18-19 $@24-26 C@27-29 C@37-38 C@47-49",
     12: "P@1 ^@4 E@13 $@18-19 ^@23 E@32 $@37-38 ^@42 E@44 ^@52 F@54",
 }, (8, 3, 6, 4, 6, 3, 6, 4, 7, 3, 6))
 
-# Poziom 5: pierwszy latający wróg (B)
 POZIOM_5 = zloz_poziom({
     7:  "B@9 B@28 B@41",
     9:  "C@16-18",
@@ -174,7 +171,6 @@ POZIOM_5 = zloz_poziom({
     12: "P@1 E@15 E@30 C@40 ^@43 C@45 F@47",
 }, (10, 3, 9, 3, 9, 3, 12))
 
-# Poziom 6: latający wrogowie na różnych wysokościach
 POZIOM_6 = zloz_poziom({
     6:  "B@24 B@44",
     7:  "B@14 B@34 B@53",
@@ -183,7 +179,6 @@ POZIOM_6 = zloz_poziom({
     12: "P@1 ^@4 E@13 E@23 ^@25 E@33 ^@42 E@52 ^@55 F@57",
 }, (7, 3, 8, 3, 6, 3, 7, 3, 6, 3, 10))
 
-# Poziom 7: drewniane schody w górę i latający wrogowie
 POZIOM_7 = zloz_poziom({
     5:  "B@25",
     7:  "B@12 B@36 B@52",
@@ -194,7 +189,6 @@ POZIOM_7 = zloz_poziom({
     12: "P@1 E@8 ^@11 E@27 E@35 ^@38 ^@40 E@50 ^@53 F@58",
 }, (14, 3, 12, 3, 10, 3, 15))
 
-# Poziom 8: pierwsze znikające bloki (T) - mosty nad dziurami
 POZIOM_8 = zloz_poziom({
     7:  "B@20 B@44",
     9:  "C@16-18 C@28-30",
@@ -203,7 +197,6 @@ POZIOM_8 = zloz_poziom({
     13: "T@10-13 T@22-25 T@34-37",
 }, (10, 4, 8, 4, 8, 4, 17))
 
-# Poziom 9: długie znikające mosty
 POZIOM_9 = zloz_poziom({
     5:  "B@26",
     7:  "B@15 B@36 B@50",
@@ -213,7 +206,6 @@ POZIOM_9 = zloz_poziom({
     13: "T@8-12 T@19-22 T@29-33 T@40-43",
 }, (8, 5, 6, 4, 6, 5, 6, 4, 16))
 
-# Poziom 10: znikające kamienie w dziurach
 POZIOM_10 = zloz_poziom({
     5:  "B@38",
     7:  "B@10 B@28 B@48",
@@ -222,7 +214,6 @@ POZIOM_10 = zloz_poziom({
     12: "P@1 E@4 T@10-11 ^@15 T@20-21 E@26 T@32-33 ^@37 T@42-43 E@50 ^@55 F@60",
 }, (9, 4, 6, 4, 8, 4, 6, 4, 17))
 
-# Poziom 11: małe wysepki połączone znikającymi mostami
 POZIOM_11 = zloz_poziom({
     5:  "B@28",
     7:  "B@5 B@20 B@36 B@50 B@60",
@@ -232,7 +223,7 @@ POZIOM_11 = zloz_poziom({
     13: "T@7-9 T@15-17 T@23-25 T@31-33 T@39-41",
 }, (7, 3, 5, 3, 5, 3, 5, 3, 5, 3, 24))
 
-# Poziom 12: finał - wszystko naraz
+
 POZIOM_12 = zloz_poziom({
     5:  "B@21 B@39",
     7:  "B@12 B@30 B@47 B@61",
@@ -249,9 +240,9 @@ POZIOMY = [POZIOM_1, POZIOM_2, POZIOM_3, POZIOM_4, POZIOM_5, POZIOM_6,
 
 # UKŁAD MENU I OKIEN (prostokąty przycisków)
 
-KAFELEK_W = 100        # rozmiar przycisku poziomu w menu
+KAFELEK_W = 100        
 ODSTEP = 20
-W_RZEDZIE = 6          # 6 przycisków w rzędzie, czyli 12 poziomów to 2 rzędy
+W_RZEDZIE = 6          
 MENU_X = (SZEROKOSC - (W_RZEDZIE * KAFELEK_W + (W_RZEDZIE - 1) * ODSTEP)) // 2
 MENU_Y = 200
 
@@ -262,9 +253,9 @@ PRZYCISKI_POZIOMOW = [
     for i in range(len(POZIOMY))
 ]
 
-PANEL = pygame.Rect(170, 130, 460, 340)             # okno wyniku / końca gry
-PRZYCISK_LEWY = pygame.Rect(190, 395, 200, 50)      # "Menu"
-PRZYCISK_PRAWY = pygame.Rect(410, 395, 200, 50)     # "Następny poziom" / "Jeszcze raz"
+PANEL = pygame.Rect(170, 130, 460, 340)             
+PRZYCISK_LEWY = pygame.Rect(190, 395, 200, 50)      
+PRZYCISK_PRAWY = pygame.Rect(410, 395, 200, 50)     
 
 nakladka = pygame.Surface((SZEROKOSC, WYSOKOSC), pygame.SRCALPHA)
 nakladka.fill((0, 0, 0, 150))
@@ -288,7 +279,7 @@ class Animacja:
 # FUNKCJE POMOCNICZE
 
 def _wczytaj_plik(nazwa, szerokosc, wysokosc):
-    """Wczytuje i skaluje obrazek z folderu 'grafiki'. Zwraca None, gdy pliku nie ma."""
+    
     sciezka = os.path.join(FOLDER_GRY, "grafiki", nazwa)
     if os.path.exists(sciezka):
         obraz = pygame.image.load(sciezka).convert_alpha()
@@ -297,7 +288,7 @@ def _wczytaj_plik(nazwa, szerokosc, wysokosc):
 
 
 def wczytaj_obrazek(nazwa, kolor, szerokosc=ROZMIAR, wysokosc=ROZMIAR):
-    """Wczytuje obrazek z folderu 'grafiki'. Jeśli go nie ma - tworzy kolorowy kwadrat."""
+    
     obraz = _wczytaj_plik(nazwa, szerokosc, wysokosc)
     if obraz is not None:
         return obraz
@@ -324,7 +315,6 @@ def wczytaj_animacje(nazwa_bazowa, zapasowy_obraz, szerokosc, wysokosc, czas_kla
 
 
 def wczytaj_poziom(numer):
-    """Zamienia napisy z planszy na listy prostokątów (pygame.Rect)."""
     plansza = POZIOMY[numer]
     poziom = {
         "podziemia": [],
@@ -333,16 +323,16 @@ def wczytaj_poziom(numer):
         "monety": [],
         "kolce": [],
         "wrogowie": [],
-        "latajace": [],      # latający wrogowie (B)
-        "pociski": [],       # pociski wystrzelone przez latających wrogów
-        "znikajace": [],     # znikające bloki (T)
+        "latajace": [],      
+        "pociski": [],       
+        "znikajace": [],   
         "start": (0, 0),
         "meta": None,
         "szerokosc": max(len(linia) for linia in plansza) * ROZMIAR,
-        "monet_razem": 0,    # ile monet jest w poziomie (do liczenia gwiazdek)
+        "monet_razem": 0,    
     }
 
-    grupa = 0    # numer grupy znikających bloków (sąsiednie bloki znikają razem)
+    grupa = 0    
     for rzad_nr, linia in enumerate(plansza):
         for kolumna, znak in enumerate(linia):
             x = kolumna * ROZMIAR
@@ -365,15 +355,15 @@ def wczytaj_poziom(numer):
             elif znak == "B":
                 poziom["latajace"].append({
                     "rect": prostokat, "start_x": x, "kierunek": 1,
-                    "licznik": (kolumna * 37) % CO_ILE_STRZAL,   # żeby nie strzelały równo
+                    "licznik": (kolumna * 37) % CO_ILE_STRZAL,   
                 })
             elif znak == "T":
                 if kolumna == 0 or linia[kolumna - 1] != "T":
-                    grupa += 1                                    # zaczyna się nowa grupa
+                    grupa += 1                                    
                 poziom["znikajace"].append({
                     "rect": prostokat,
                     "widoczny": True,
-                    "timer": (grupa % 3) * 50,                    # grupy mają różne fazy
+                    "timer": (grupa % 3) * 50,                    
                 })
             elif znak == "P":
                 poziom["start"] = (x, y)
@@ -384,7 +374,6 @@ def wczytaj_poziom(numer):
 
 
 def stworz_gracza(start):
-    """Tworzy prostokąt gracza w miejscu startu."""
     gracz = pygame.Rect(0, 0, 30, 38)
     gracz.x = start[0] + 5
     gracz.bottom = start[1] + ROZMIAR
@@ -392,7 +381,6 @@ def stworz_gracza(start):
 
 
 def aktualizuj_znikajace(znikajace, gracz):
-    """Przełącza znikające bloki: widoczny -> zniknięty -> widoczny (w tym samym miejscu)."""
     for blok in znikajace:
         blok["timer"] += 1
         if blok["widoczny"]:
@@ -400,7 +388,6 @@ def aktualizuj_znikajace(znikajace, gracz):
                 blok["widoczny"] = False
                 blok["timer"] = 0
         else:
-            # blok nie pojawi się "w" graczu - czeka, aż gracz zejdzie z jego miejsca
             if blok["timer"] >= ZNIKAJACY_ZNIKNIETY and not gracz.colliderect(blok["rect"]):
                 blok["widoczny"] = True
                 blok["timer"] = 0
@@ -412,9 +399,9 @@ def ruch_i_kolizje(gracz, vx, vy, bloki):
     for blok in bloki:
         if gracz.colliderect(blok):
             if vx > 0:
-                gracz.right = blok.left    # uderzył w ścianę z lewej strony
+                gracz.right = blok.left    
             elif vx < 0:
-                gracz.left = blok.right    # uderzył w ścianę z prawej strony
+                gracz.left = blok.right    
 
     # --- ruch pionowy ---
     gracz.y += vy
@@ -422,9 +409,9 @@ def ruch_i_kolizje(gracz, vx, vy, bloki):
     for blok in bloki:
         if gracz.colliderect(blok):
             if vy > 0:
-                gracz.bottom = blok.top    # spadł na platformę
+                gracz.bottom = blok.top    
             elif vy < 0:
-                gracz.top = blok.bottom    # uderzył głową w sufit
+                gracz.top = blok.bottom    
             nowe_vy = 0
 
     na_ziemi = False
@@ -434,7 +421,7 @@ def ruch_i_kolizje(gracz, vx, vy, bloki):
             na_ziemi = True
 
     if na_ziemi and nowe_vy > 0:
-        nowe_vy = 0    # stoimy na ziemi, więc nie ma już prędkości spadania
+        nowe_vy = 0    
 
     return nowe_vy, na_ziemi
 
@@ -461,7 +448,6 @@ def zapisz_postep(odblokowane, gwiazdki):
 
 
 def wczytaj_postep():
-    """Wczytuje zapis. Gdy go nie ma albo jest uszkodzony - zaczynamy od zera."""
     liczba = len(POZIOMY)
     domyslny = (1, [0] * liczba)
     try:
@@ -487,7 +473,6 @@ def wczytaj_postep():
 
 
 def oblicz_gwiazdki(punkty, monet_razem):
-    """Zamienia punkty zdobyte w poziomie na liczbę gwiazdek (1-3)."""
     wartosc_monet = PUNKTY_MONETA * monet_razem
     if punkty >= BONUS_META + wartosc_monet:
         return 3
@@ -497,7 +482,6 @@ def oblicz_gwiazdki(punkty, monet_razem):
 
 
 def obroc(obraz, kierunek):
-    """Odbija obrazek w poziomie, gdy postać idzie w lewo (kierunek < 0)."""
     if kierunek < 0:
         return pygame.transform.flip(obraz, True, False)
     return obraz
@@ -507,13 +491,12 @@ def obroc(obraz, kierunek):
 # FUNKCJE RYSUJĄCE
 
 def napis_na_srodku(tekst, rzad_y, czcionka_uzyta, kolor=(255, 255, 255)):
-    """Wypisuje tekst wyśrodkowany na ekranie."""
+    
     obraz = czcionka_uzyta.render(tekst, True, kolor)
     ekran.blit(obraz, (SZEROKOSC // 2 - obraz.get_width() // 2, rzad_y))
 
 
 def rysuj_gwiazdke(srodek, promien, pelna):
-    """Rysuje gwiazdkę: żółtą (zdobytą) albo szarą (niezdobytą)."""
     punkty = []
     for i in range(10):
         kat = -math.pi / 2 + i * math.pi / 5
@@ -524,7 +507,6 @@ def rysuj_gwiazdke(srodek, promien, pelna):
 
 
 def rysuj_klodke(srodek):
-    """Rysuje kłódkę na zablokowanym poziomie."""
     cx, cy = srodek
     pygame.draw.arc(ekran, (40, 40, 40), pygame.Rect(cx - 10, cy - 20, 20, 26), 0, math.pi, 4)
     pygame.draw.rect(ekran, (50, 50, 50), pygame.Rect(cx - 16, cy - 4, 32, 24), border_radius=4)
@@ -532,7 +514,6 @@ def rysuj_klodke(srodek):
 
 
 def rysuj_przycisk(prostokat, tekst, mysz, aktywny=True):
-    """Rysuje zwykły przycisk (podświetla się po najechaniu myszą)."""
     if not aktywny:
         kolor = (110, 110, 110)
     elif prostokat.collidepoint(mysz):
@@ -547,7 +528,6 @@ def rysuj_przycisk(prostokat, tekst, mysz, aktywny=True):
 
 
 def rysuj_menu(odblokowane, gwiazdki, mysz):
-    """Menu główne: 12 poziomów w 2 rzędach po 6. Zablokowane są szare z kłódką."""
     ekran.blit(tlo, (0, 0))
     napis_na_srodku("WYBIERZ POZIOM", 70, duza_czcionka, (30, 30, 60))
     napis_na_srodku("Ukończ poziom, aby odblokować następny", 135, czcionka, (30, 30, 60))
@@ -574,7 +554,6 @@ def rysuj_menu(odblokowane, gwiazdki, mysz):
 
 
 def rysuj_swiat(poziom, gracz, kamera_x, zwrot, stan_anim, tik_gracza, tik):
-    """Rysuje cały poziom: kafelki, wrogów, pociski, gracza."""
     ekran.blit(tlo, (0, 0))
 
     for blok in poziom["ziemia"]:
@@ -584,13 +563,12 @@ def rysuj_swiat(poziom, gracz, kamera_x, zwrot, stan_anim, tik_gracza, tik):
     for blok in poziom["podziemia"]:
         ekran.blit(obraz_podziemia, (blok.x - kamera_x, blok.y))
 
-    # znikające bloki: tuż przed zniknięciem migoczą, a gdy ich nie ma - widać cienki zarys
     for blok in poziom["znikajace"]:
         pozycja = (blok["rect"].x - kamera_x, blok["rect"].y)
         if blok["widoczny"]:
             ostrzega = blok["timer"] >= ZNIKAJACY_WIDOCZNY - ZNIKAJACY_OSTRZEZENIE
             if ostrzega and (tik // 5) % 2 == 0:
-                continue    # migotanie
+                continue   
             animacja = (anim_znikajacy_ostrz or anim_znikajacy) if ostrzega else anim_znikajacy
             ekran.blit(animacja.klatka(tik), pozycja)
         else:
@@ -617,7 +595,6 @@ def rysuj_swiat(poziom, gracz, kamera_x, zwrot, stan_anim, tik_gracza, tik):
 
 
 def rysuj_panel(tytul, kolor_tytulu):
-    """Przyciemnia ekran i rysuje tło okienka (wynik / koniec gry)."""
     ekran.blit(nakladka, (0, 0))
     pygame.draw.rect(ekran, (40, 50, 80), PANEL, border_radius=16)
     pygame.draw.rect(ekran, (230, 230, 240), PANEL, 4, border_radius=16)
@@ -635,7 +612,6 @@ obraz_mety = wczytaj_obrazek("meta.png", (0, 200, 0))
 obraz_podziemia = wczytaj_obrazek("podziemia.png", (169, 90, 43))
 obraz_drewno = wczytaj_obrazek("drewno.png", (139, 90, 43))
 
-# --- obrazki zapasowe dla obiektów z animacją ---
 obraz_gracza = wczytaj_obrazek("gracz.png", (220, 50, 50), 30, 38)
 obraz_wroga = wczytaj_obrazek("wrog.png", (120, 0, 120))
 obraz_latajacego = wczytaj_obrazek("latajacy.png", (255, 140, 0))
@@ -660,27 +636,26 @@ anim_mety = wczytaj_animacje("meta", obraz_mety, ROZMIAR, ROZMIAR, 10)
 # GŁÓWNA PĘTLA GRY
 
 async def main():
-    # ile poziomów jest odblokowanych i najlepszy wynik (0-3 gwiazdki) w każdym z nich
+    
     odblokowane, gwiazdki = wczytaj_postep()
 
     numer_poziomu = 0
     zycia = LICZBA_ZYC
     punkty = 0
     ostatnie_gwiazdki = 0
-    stan = "menu"             # "menu", "gra", "koniec" albo "wynik"
+    stan = "menu"             
 
     poziom = wczytaj_poziom(numer_poziomu)
     gracz = stworz_gracza(poziom["start"])
     vy = 0
     na_ziemi = False
     kamera_x = 0
-    zwrot = 1                 # 1 = gracz patrzy w prawo, -1 = w lewo
-    stan_anim = "stoi"        # którą animację gracza pokazujemy
-    tik_gracza = 0            # licznik klatek animacji gracza
-    tik = 0                   # ogólny licznik klatek gry (animacje wrogów, bloków, pocisków)
+    zwrot = 1                 
+    stan_anim = "stoi"   
+    tik_gracza = 0     
+    tik = 0                   
 
     def start_poziomu(numer):
-        """Rozpoczyna wybrany poziom od zera."""
         nonlocal numer_poziomu, zycia, punkty, stan, poziom, gracz, vy, kamera_x
         numer_poziomu = numer
         zycia = LICZBA_ZYC
@@ -732,7 +707,7 @@ async def main():
                         elif numer_poziomu + 1 < len(POZIOMY):
                             start_poziomu(numer_poziomu + 1)
 
-        # ----- logika gry -----
+        # logika gry
         if stan == "gra":
             klawisze = pygame.key.get_pressed()
             vx = 0
@@ -752,11 +727,11 @@ async def main():
                      + [b["rect"] for b in poziom["znikajace"] if b["widoczny"]])
             vy, na_ziemi = ruch_i_kolizje(gracz, vx, vy, bloki)
 
-            # nie pozwalamy wyjść poza lewą krawędź poziomu
+            
             if gracz.left < 0:
                 gracz.left = 0
 
-            # którą animację gracza pokazać?
+            
             if not na_ziemi:
                 nowy_stan_anim = "skok"
             elif vx != 0:
@@ -765,13 +740,13 @@ async def main():
                 nowy_stan_anim = "stoi"
             if nowy_stan_anim != stan_anim:
                 stan_anim = nowy_stan_anim
-                tik_gracza = 0          # nowa animacja zaczyna się od pierwszej klatki
+                tik_gracza = 0          
             else:
                 tik_gracza += 1
 
             gracz_zginal = False
 
-            # zbieranie monet
+            
             for moneta in poziom["monety"][:]:
                 if gracz.colliderect(moneta):
                     poziom["monety"].remove(moneta)
@@ -791,7 +766,7 @@ async def main():
                     else:
                         gracz_zginal = True
 
-            # latający wrogowie: lecą w lewo i w prawo i co jakiś czas strzelają w dół
+            
             for lat in poziom["latajace"][:]:
                 lat["rect"].x += PREDKOSC_LATAJACEGO * lat["kierunek"]
                 if abs(lat["rect"].x - lat["start_x"]) >= DYSTANS_LATAJACEGO:
@@ -800,14 +775,13 @@ async def main():
                 lat["licznik"] += 1
                 if lat["licznik"] >= CO_ILE_STRZAL:
                     lat["licznik"] = 0
-                    # strzela tylko wtedy, gdy jest widoczny na ekranie
+                    
                     if -ROZMIAR < lat["rect"].x - kamera_x < SZEROKOSC:
                         pocisk = pygame.Rect(0, 0, POCISK_W, POCISK_H)
                         pocisk.midtop = lat["rect"].midbottom
                         poziom["pociski"].append(pocisk)
 
                 if gracz.colliderect(lat["rect"]):
-                    # tak jak ze zwykłym wrogiem - skok na głowę pokonuje latającego
                     if vy > 0 and gracz.bottom - lat["rect"].top < 20:
                         poziom["latajace"].remove(lat)
                         vy = -10
@@ -815,7 +789,7 @@ async def main():
                     else:
                         gracz_zginal = True
 
-            # pociski lecą prosto w dół, aż trafią w blok, w gracza albo wylecą poza ekran
+            
             for pocisk in poziom["pociski"][:]:
                 pocisk.y += PREDKOSC_POCISKU
                 if pocisk.top > WYSOKOSC or pocisk.collidelist(bloki) != -1:
@@ -839,7 +813,7 @@ async def main():
                 if zycia <= 0:
                     stan = "koniec"
                 else:
-                    punkty = 0                               # poziom od nowa, punkty też
+                    punkty = 0                               
                     poziom = wczytaj_poziom(numer_poziomu)
                     gracz = stworz_gracza(poziom["start"])
                     vy = 0
@@ -849,16 +823,15 @@ async def main():
                 punkty += BONUS_META
                 ostatnie_gwiazdki = oblicz_gwiazdki(punkty, poziom["monet_razem"])
                 gwiazdki[numer_poziomu] = max(gwiazdki[numer_poziomu], ostatnie_gwiazdki)
-                # odblokowujemy następny poziom (jeśli taki jest)
                 odblokowane = max(odblokowane, min(numer_poziomu + 2, len(POZIOMY)))
                 zapisz_postep(odblokowane, gwiazdki)
                 stan = "wynik"
 
-        # ----- kamera: podąża za graczem w poziomie -----
+        # kamera: podąża za graczem w poziomie
         kamera_x = gracz.centerx - SZEROKOSC // 2
         kamera_x = max(0, min(kamera_x, poziom["szerokosc"] - SZEROKOSC))
 
-        # ----- rysowanie -----
+        # rysowanie
         if stan == "menu":
             rysuj_menu(odblokowane, gwiazdki, mysz)
         else:
@@ -890,7 +863,7 @@ async def main():
                 rysuj_przycisk(PRZYCISK_PRAWY, "Jeszcze raz", mysz)
 
         pygame.display.flip()
-        await asyncio.sleep(0)   # WAŻNE: bez tego przeglądarka się zawiesi
+        await asyncio.sleep(0)   
 
     pygame.quit()
 
